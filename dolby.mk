@@ -1,3 +1,5 @@
+TARGET_EXCLUDES_AUDIOFX := true
+
 #
 # Copyright (C) 2022 FlamingoOS Project
 #
@@ -25,12 +27,12 @@ PRODUCT_SOONG_NAMESPACES += \
 AUDIO_FEATURE_ENABLED_DS2_DOLBY_DAP := true
 
 # SEPolicy
-BOARD_VENDOR_SEPOLICY_DIRS += $(DOLBY_PATH)/sepolicy/vendor
+# Moved to BoardConfig.mk: BOARD_VENDOR_SEPOLICY_DIRS += $(DOLBY_PATH)/sepolicy/vendor
 
 # HIDL
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DOLBY_PATH)/dolby_framework_matrix.xml
-DEVICE_MANIFEST_FILE += $(DOLBY_PATH)/vendor.dolby.hardware.dms@2.0-service.xml
-DEVICE_MANIFEST_FILE += $(DOLBY_PATH)/vendor.dolby.media.c2.xml
+# Moved to BoardConfig.mk: DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DOLBY_PATH)/dolby_framework_matrix.xml
+# Moved to BoardConfig.mk: DEVICE_MANIFEST_FILE += $(DOLBY_PATH)/vendor.dolby.hardware.dms@2.0-service.xml
+# Moved to BoardConfig.mk: DEVICE_MANIFEST_FILE += $(DOLBY_PATH)/vendor.dolby.media.c2.xml
     
 # Configs
 PRODUCT_COPY_FILES += \
@@ -88,7 +90,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_VENDOR_PROPERTIES += \
     vendor.audio.c2.preferred=true \
     debug.c2.use_dmabufheaps=1 \
-    vendor.qc2audio.suspend.enabled=true \
+    vendor.qc2audio.suspend.enabled=false \
     vendor.qc2audio.per_frame.flac.dec.enabled=true
 
 # Dolby Props
