@@ -116,8 +116,6 @@ PRODUCT_COPY_FILES += \
     $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.hardware.dms@2.0-service.rc \
 
 # Codec2 (Dolby)
-PRODUCT_COPY_FILES += \
-    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2@1.0-service.rc \
 
 PRODUCT_PACKAGES += \
     libdapparamstorage \
@@ -127,13 +125,20 @@ PRODUCT_PACKAGES += \
     liboem_specific \
     vendor.dolby.hardware.dms@2.0-impl \
     vendor.dolby.hardware.dms@2.0-service \
-    libcodec2_soft_ac4dec \
-    libcodec2_soft_ddpdec \
     libcodec2_soft_dolby \
-    libcodec2_store_dolby \
     libdeccfg \
-    vendor.dolby.media.c2@1.0-service \
     libdlbvol \
     libswdap \
     libswgamedap \
     libswvqe \
+
+ifneq ($(TARGET_PRODUCT),lineage_tundra)
+PRODUCT_SOONG_NAMESPACES += $(DOLBY_PATH)/codec2
+PRODUCT_PACKAGES += \
+    libcodec2_soft_ac4dec \
+    libcodec2_soft_ddpdec \
+    libcodec2_store_dolby \
+    vendor.dolby.media.c2@1.0-service
+PRODUCT_COPY_FILES += \
+    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2@1.0-service.rc
+endif

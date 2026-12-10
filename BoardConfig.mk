@@ -12,5 +12,8 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DOLBY_PATH)/sepolicy/vendor
 # HIDL / VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DOLBY_PATH)/dolby_framework_matrix.xml
 DEVICE_MANIFEST_FILE += \
-    $(DOLBY_PATH)/vendor.dolby.hardware.dms@2.0-service.xml \
-    $(DOLBY_PATH)/vendor.dolby.media.c2.xml
+    $(DOLBY_PATH)/vendor.dolby.hardware.dms@2.0-service.xml
+
+ifneq ($(TARGET_PRODUCT),lineage_tundra)
+DEVICE_MANIFEST_FILE += $(DOLBY_PATH)/vendor.dolby.media.c2.xml
+endif
