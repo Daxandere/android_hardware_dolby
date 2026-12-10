@@ -132,7 +132,13 @@ PRODUCT_PACKAGES += \
     libswgamedap \
     libswvqe \
 
-ifneq ($(TARGET_PRODUCT),lineage_tundra)
+# Codec2 (vendor modules)
+# Some device trees ship their own Codec2 implementation. Set
+# DOLBY_VENDOR_CODEC2 := true in that device tree to skip the Dolby
+# Codec2 modules here and avoid duplicate Soong modules.
+DOLBY_VENDOR_CODEC2 ?= false
+
+ifeq ($(DOLBY_VENDOR_CODEC2),false)
 PRODUCT_SOONG_NAMESPACES += $(DOLBY_PATH)/codec2
 PRODUCT_PACKAGES += \
     libcodec2_soft_ac4dec \
